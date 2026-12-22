@@ -1,0 +1,11 @@
+#Write a solution to find all dates' id with higher temperatures compared to its previous calendar dates (yesterday).
+Return the result table in any order.
+The result format is in the following example.
+
+SOLUTION : 
+
+         SELECT w1.id
+         FROM weather w1
+         JOIN weather w2
+         ON DATADIFF(w1.recordDate, w2.recordDate) = 1
+         WHERE w1.temperature > w2.temperature
